@@ -1,0 +1,37 @@
+(Transcrito por TurboScribe. Actualizar a Ilimitado para eliminar este mensaje.)
+
+Buenas, voy a explicar mi análisis exploratorio de datos, mi proyecto. En este caso, tengo el dataset de venta de videojuegos. El objetivo es analizar qué características influyen en que un videojuego tenga éxito.
+
+La idea es que se venda más de 500.000 copias. Hemos preparado el entorno y he realizado la extracción de datos del CSV, donde podemos encontrar aproximadamente 16.700 juegos con 16 columnas. He analizado las variables y los tipos de datos.
+
+En este caso, he cambiado la puntuación del usuario, que era texto, a número. Primero lo he sustituido por NAN y luego como columna numérica. En la variable objetivo, predictora, me he centrado en la venta global.
+
+Luego las predictoras, tenemos los datos de juegos, plataformas, años, género y rating, empresas, la publicación y los desarrolladores, valoraciones, las críticas y los usuarios. Luego tenemos las descartadas, que va a ser el nombre, y las columnas, que son las sumas para las ventas globales. ¿Vale? Luego el tipo de datos de cada variable.
+
+Nos encontramos con cuatro nominales, una ordinal, cuatro discretas y una continua. El detalle de Rating es que nos encontramos que está ordenada de menor a mayor edad mínima. El tipo de problema, vamos a realizar que las ventas globales sean mayor de 0.5, que son 500 millones, medio millón de copias, y he creado la columna éxito.
+
+Aquí podemos representar los gráficos por cada columna, las mayores publicaciones y los desarrolladores. En el punto 3, tenemos los datos missing, que los dividimos en tres apartados, en tres grupos diferentes. Los pocos missing, es decir, los que no tienen muchos datos, donde el nombre y el género los hemos eliminado, dos filas que faltaban y que eran iguales, el año se ha rellenado con la media y la publicación, hemos añadido la categoría de desconocido.
+
+Luego, en el caso 2, tenemos donde hay muchos missing, entonces hemos añadido la categoría de desconocido. Y con Rating hemos juntado porque una de las categorías era igual que otra con nombre distinto, y la otra hemos pasado a desconocido. Luego, los que tienen muchos missing, nos hemos centrado en la puntuación de crítica, que hemos creado, tiene crítica y tiene valoración de usuario.
+
+Luego, tenemos codificar categorías sin valores numéricos, aquí hemos realizado que el one hot, donde tenemos ceros y uno, aquí hemos puesto las editoriales con más publicaciones. También, los desarrolladores los he quitado, ya que no tenía relevancia. Tenemos los trampas de variable dooming, que lo tenemos aquí.
+
+Vale, en el punto 2, en el punto 5, tenemos las distribuciones de variables, donde tenemos los siguientes gráficos para poder compararlos, que los que tienen más relevancia son la puntuación de crítica y el recuento de crítica. En principio, tenemos la variable de año asimétrica, al igual que el resto. Podemos ir viendo.
+
+El análisis de distribuciones anterior nos da mucha información sobre qué variable va a ser importante en mi estudio, porque no he separado por esa variable, por eso voy a repetir el análisis. Las variables importantes son la crítica y el recuento de crítica, al igual que el usuario que tiene muchos más votos de usuario. Y lo menos importante es la nota de usuario y el año de lanzamiento.
+
+En el caso del punto 6, con los valores anómalos, tenemos el siguiente gráfico, donde vamos a usar un modelo lineal o paramétrico, los valores anómalos sí que tienen importancia. Si vamos a usar un modelo basado en árboles, los anómalos irán a una rama de árbol. Aquí podemos ver que los que tienen mayor porcentaje es el año, y ambas críticas, el recuento y la puntuación.
+
+Hemos visto que las ventas globales y el recuento de usuarios son reales, porque se ha vendido sobre todo el Wii Sport y el Mario Kart, que son muy famosos. Luego, en el punto 7, tenemos el multicolinealidad, que podemos ver que el más importante es la crítica, la puntuación de crítica y los usuarios de crítica, que tenemos 0,48. Tenemos, me fijo en el recuento de crítica con un 33 y la puntuación de crítica con 0,27.
+
+En principio, vamos a descartar el que tiene crítica y tiene valoración de usuario, y entonces vamos a quitar el que tiene crítica, que es menor. Aquí tenemos los gráficos, los combinados que ayudan a distinguir los juegos con éxito. Las publicaciones top otros, y entonces, en la ingeniería de variables, he creado las siguientes variables, las plataformas, la nota media, diferencia nota, total variable y el recuento de usuarios, que vamos a sustituirlo, que es una columna nueva.
+
+¿Vale? Y entonces, aquí podemos ver que el porcentaje de éxito es el 0,32 con el recuento de usuario, el total de valoración es 0,20, nota media, diferencia de nota y nota plataforma. Y vamos a quedarnos con el recuento de usuarios, con la diferencia de notas y el número de plataforma. En el punto 9, tenemos la normalización y la estabilización, y entonces, aquí podemos ver cómo cambia la cosa con el usuario antes y el usuario después, igual que el recuento de críticas.
+
+¿Vale? En el punto 10, vamos a separar las variables predictoras con las variables objetivo, y aquí lo podemos ver. Hemos la división del entrenamiento en test y hemos utilizado el random forest. Y aquí podemos ver que la variable más importante es el año y el recuento de usuario. 
+
+Luego, en el punto 11, he utilizado el SMOD, que solo se aplica a los datos de entrenamiento. Los test tienen que quedarse como están, y entonces, aquí se ve el cambio. Antes había 10.000 sin éxito y 3.000 de éxito de entrenamiento. 
+
+Entonces, se ha creado 7.000 nuevos juegos de éxito, y ahora hay 10.000 de cada clase. Y en conclusión, podemos sacar que lo más importante ha sido la crítica del usuario y el año de publicación.
+
+(Transcrito por TurboScribe. Actualizar a Ilimitado para eliminar este mensaje.)
